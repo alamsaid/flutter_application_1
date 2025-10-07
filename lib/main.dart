@@ -1,53 +1,54 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/widgets/appbar.dart';
-import 'package:flutter_application_1/widgets/progress_card.dart';
-import 'package:flutter_application_1/widgets/task_filter.dart';
-import 'package:flutter_application_1/widgets/task_list.dart';
-import 'package:flutter_application_1/widgets/welcome.dart';
 import 'package:intl/date_symbol_data_local.dart';
+
+import 'package:flutter_application_1/screens/home_screen.dart';
+import 'package:flutter_application_1/screens/add_screen.dart';
+import 'package:flutter_application_1/screens/setting_screen.dart';
 
 void main() async {
   await initializeDateFormatting('id', null);
-  runApp(const MainApp());
+  runApp(const MyApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  int _selectedIndex = 0;
+
+  // List of screens for navigation
+  final List<Widget> _screens = [HomeScreen(), AddScreen(), SettingScreen()];
+
+  void _onTapItem(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-
       home: Scaffold(
-        backgroundColor: Colors.lightGreen.shade50,
+        body: _screens[_selectedIndex],
 
-        //Bagian AppBar
-        appBar: CustomAppBar(),
-
-        //Bagian Body
-        body: SafeArea(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  //Bagian Body - Welcome
-                  Welcome(),
-                  SizedBox(height: 20),
-                  //Bagian Body - Progress Card
-                  ProgressCard(),
-                  //Bagian Body - Task Filters
-                  SizedBox(height: 20),
-                  TaskFilters(),
-                  //Bagian Body - Task List
-                  SizedBox(height: 20),
-                  TaskList(),
-                ],
-              ),
+        //Bagian Bottom Navigation Bar
+        bottomNavigationBar: BottomNavigationBar(
+          items: const <BottomNavigationBarItem>[
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+            BottomNavigationBarItem(icon: Icon(Icons.add), label: 'Add'),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.settings),
+              label: 'Settings',
             ),
-          ),
+          ],
+          currentIndex: _selectedIndex,
+          selectedItemColor: Colors.green,
+          onTap: _onTapItem,
         ),
       ),
     );
