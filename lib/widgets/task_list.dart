@@ -72,7 +72,7 @@ class TaskItem extends StatelessWidget {
           Checkbox(
             value: isCompleted,
             onChanged: (val) {},
-            activeColor: Colors.pink,
+            activeColor: Colors.green,
           ),
           const SizedBox(width: 10),
           // Detail Tugas
@@ -132,7 +132,7 @@ class TaskTag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: isPriority ? color.withOpacity(0.1) : Colors.grey.shade100,
+        color: isPriority ? color.withAlpha(25) : Colors.grey.shade100,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(

@@ -13,7 +13,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
     return AppBar(
       backgroundColor: Colors.lightGreen.shade50,
-      surfaceTintColor: Colors.transparent,
+      surfaceTintColor: const Color.fromRGBO(0, 0, 0, 0),
       scrolledUnderElevation: 0,
       leading: const Icon(Icons.menu),
       title: Text(currentMonth),

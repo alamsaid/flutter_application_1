@@ -20,8 +20,11 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   int _selectedIndex = 0;
 
-  // List of screens for navigation
-  final List<Widget> _screens = [HomeScreen(), AddScreen(), SettingScreen()];
+  List<Widget> get _screens => [
+    HomeScreen(),
+    AddScreen(onBackPressed: () => _onTapItem(0)),
+    SettingScreen(),
+  ];
 
   void _onTapItem(int index) {
     setState(() {

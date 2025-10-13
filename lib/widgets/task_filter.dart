@@ -36,7 +36,7 @@ class FilterPill extends StatelessWidget {
   final String label;
   final IconData icon;
   final bool isSelected;
-  final Color selectedColor = const Color(0xFFE91E63);
+  final Color selectedColor = const Color.fromARGB(255, 125, 228, 29);
 
   const FilterPill({
     required this.label,
