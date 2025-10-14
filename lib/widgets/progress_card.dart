@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/models/task.dart';
 
 class ProgressCard extends StatelessWidget {
-  const ProgressCard({super.key});
+  final List<Task> tasks;
+
+  const ProgressCard({super.key, this.tasks = const []});
 
   @override
   Widget build(BuildContext context) {
+    // Calculate statistics
+    final int totalTasks = tasks.length;
+    final int completedTasks = tasks.where((task) => task.isCompleted).length;
+    final int remainingTasks = totalTasks - completedTasks;
+    final double progressPercentage = totalTasks > 0
+        ? completedTasks / totalTasks
+        : 0.0;
+    final int progressPercent = (progressPercentage * 100).round();
+
     return Container(
       padding: EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -38,8 +50,8 @@ class ProgressCard extends StatelessWidget {
                   color: Colors.lightGreen.shade100,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text(
-                  '5 Tasks',
+                child: Text(
+                  '$totalTasks Tasks',
                   style: TextStyle(
                     color: Colors.green,
                     fontWeight: FontWeight.bold,
@@ -55,28 +67,28 @@ class ProgressCard extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           LinearProgressIndicator(
-            value: 0.4, // 40%
+            value: progressPercentage,
             minHeight: 8,
             backgroundColor: Colors.pink.shade50,
             valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFE91E63)),
             borderRadius: BorderRadius.circular(5),
           ),
           const SizedBox(height: 10),
-          const Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               ProgressStat(
-                value: '2',
+                value: '$completedTasks',
                 label: 'Completed',
-                icon: Icons.alarm_on_outlined,
+                icon: Icons.check_circle_outline,
               ),
               ProgressStat(
-                value: '3',
+                value: '$remainingTasks',
                 label: 'Remaining',
-                icon: Icons.calendar_today_outlined,
+                icon: Icons.pending_outlined,
               ),
               ProgressStat(
-                value: '40%',
+                value: '$progressPercent%',
                 label: 'Progress',
                 icon: Icons.trending_up,
               ),

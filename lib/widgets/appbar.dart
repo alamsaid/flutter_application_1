@@ -15,10 +15,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: Colors.lightGreen.shade50,
       surfaceTintColor: const Color.fromRGBO(0, 0, 0, 0),
       scrolledUnderElevation: 0,
-      leading: const Icon(Icons.menu),
       title: Text(currentMonth),
       centerTitle: true,
-      actions: const [Icon(Icons.account_circle), SizedBox(width: 16)],
     );
   }
 }

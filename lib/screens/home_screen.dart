@@ -4,14 +4,25 @@ import 'package:flutter_application_1/widgets/progress_card.dart';
 import 'package:flutter_application_1/widgets/task_filter.dart';
 import 'package:flutter_application_1/widgets/task_list.dart';
 import 'package:flutter_application_1/widgets/welcome.dart';
+import 'package:flutter_application_1/models/task.dart';
 
 void main() async {
   runApp(const HomeScreen());
 }
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final List<Task> tasks;
+  final Function(int)? onTaskToggle;
+  final String selectedFilter;
+  final Function(String)? onFilterChanged;
 
+  const HomeScreen({
+    super.key,
+    this.tasks = const [],
+    this.onTaskToggle,
+    this.selectedFilter = 'All Tasks',
+    this.onFilterChanged,
+  });
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -36,16 +47,23 @@ class HomeScreen extends StatelessWidget {
                   SizedBox(height: 20),
 
                   //Bagian Body - Progress Card
-                  ProgressCard(),
+                  ProgressCard(tasks: tasks),
                   SizedBox(height: 20),
 
                   //Bagian Body - Task Filters
                   SizedBox(height: 20),
-                  TaskFilters(),
+                  TaskFilters(
+                    selectedFilter: selectedFilter,
+                    onFilterChanged: onFilterChanged,
+                  ),
 
                   //Bagian Body - Task List
                   SizedBox(height: 20),
-                  TaskList(),
+                  TaskList(
+                    tasks: tasks,
+                    onTaskToggle: onTaskToggle,
+                    selectedFilter: selectedFilter,
+                  ),
                 ],
               ),
             ),

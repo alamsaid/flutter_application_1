@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_application_1/screens/home_screen.dart';
 import 'package:flutter_application_1/screens/add_screen.dart';
 import 'package:flutter_application_1/screens/setting_screen.dart';
+import 'package:flutter_application_1/models/task.dart';
 
 void main() async {
   await initializeDateFormatting('id', null);
@@ -19,11 +20,48 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   int _selectedIndex = 0;
+  List<Task> tasks = [];
+  String selectedFilter = 'All Tasks';
+
+  void _addTask(Task task) {
+    setState(() {
+      tasks.add(task);
+    });
+  }
+
+  void _clearAllTasks() {
+    setState(() {
+      tasks.clear();
+    });
+  }
+
+  void _toggleTaskCompletion(int index) {
+    setState(() {
+      tasks[index] = Task(
+        title: tasks[index].title,
+        priority: tasks[index].priority,
+        time: tasks[index].time,
+        category: tasks[index].category,
+        isCompleted: !tasks[index].isCompleted,
+      );
+    });
+  }
+
+  void _updateFilter(String filter) {
+    setState(() {
+      selectedFilter = filter;
+    });
+  }
 
   List<Widget> get _screens => [
-    HomeScreen(),
-    AddScreen(onBackPressed: () => _onTapItem(0)),
-    SettingScreen(),
+    HomeScreen(
+      tasks: tasks,
+      onTaskToggle: _toggleTaskCompletion,
+      selectedFilter: selectedFilter,
+      onFilterChanged: _updateFilter,
+    ),
+    AddScreen(onBackPressed: () => _onTapItem(0), onTaskSaved: _addTask),
+    SettingScreen(onClearAllData: _clearAllTasks),
   ];
 
   void _onTapItem(int index) {

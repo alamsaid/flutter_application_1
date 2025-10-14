@@ -1,29 +1,63 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/models/task.dart';
 
 class TaskList extends StatelessWidget {
-  const TaskList({super.key});
+  final List<Task> tasks;
+  final Function(int)? onTaskToggle;
+  final String selectedFilter;
+
+  const TaskList({
+    super.key,
+    this.tasks = const [],
+    this.onTaskToggle,
+    this.selectedFilter = 'All Tasks',
+  });
+
+  List<Task> get filteredTasks {
+    if (selectedFilter == 'Pending') {
+      return tasks.where((task) => !task.isCompleted).toList();
+    } else if (selectedFilter == 'Completed') {
+      return tasks.where((task) => task.isCompleted).toList();
+    }
+    return tasks; // All Tasks
+  }
 
   @override
   Widget build(BuildContext context) {
+    final displayTasks = filteredTasks;
+
+    if (displayTasks.isEmpty) {
+      return Center(
+        child: Text(
+          selectedFilter == 'Pending'
+              ? 'No pending tasks'
+              : selectedFilter == 'Completed'
+              ? 'No completed tasks'
+              : 'No tasks available',
+          style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
+        ),
+      );
+    }
+
     return Column(
-      children: const [
-        TaskItem(
-          title: 'Morning workout',
-          time: '07:00',
-          priority: 'High',
-          category: 'Health',
-          isCompleted: false,
-        ),
-        SizedBox(height: 15),
-        TaskItem(
-          title: 'Team standup meeting',
-          time: '09:00',
-          priority: 'Medium',
-          category: 'Work',
-          isCompleted: false,
-        ),
-        // Tambahkan item tugas lainnya di sini...
-      ],
+      children: displayTasks.asMap().entries.map((entry) {
+        final originalIndex = tasks.indexOf(entry.value);
+        final task = entry.value;
+
+        return Column(
+          children: [
+            TaskItem(
+              title: task.title,
+              time: task.time,
+              priority: task.priority,
+              category: task.category,
+              isCompleted: task.isCompleted,
+              onToggle: () => onTaskToggle?.call(originalIndex),
+            ),
+            SizedBox(height: 15),
+          ],
+        );
+      }).toList(),
     );
   }
 }
@@ -34,6 +68,7 @@ class TaskItem extends StatelessWidget {
   final String priority;
   final String category;
   final bool isCompleted;
+  final VoidCallback? onToggle;
 
   const TaskItem({
     required this.title,
@@ -41,6 +76,7 @@ class TaskItem extends StatelessWidget {
     required this.priority,
     required this.category,
     this.isCompleted = false,
+    this.onToggle,
     super.key,
   });
 
@@ -71,7 +107,7 @@ class TaskItem extends StatelessWidget {
           // Checkbox
           Checkbox(
             value: isCompleted,
-            onChanged: (val) {},
+            onChanged: (val) => onToggle?.call(),
             activeColor: Colors.green,
           ),
           const SizedBox(width: 10),
